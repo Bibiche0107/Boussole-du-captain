@@ -238,6 +238,12 @@
       background: rgba(114, 74, 24, 0.55);
       border-radius: 9999px;
     }
+
+    /* Défilement : seule la page défile, pas le body */
+    body {
+      overflow: visible;
+      overscroll-behavior: auto;
+    }
   </style>
 </head>
 <body class="flex flex-col items-center justify-between">
