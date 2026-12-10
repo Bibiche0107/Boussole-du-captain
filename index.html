@@ -7,11 +7,12 @@
   <!-- Optimisations Android Chrome / Samsung Internet & Écran AMOLED Galaxy S24 -->
   <meta name="theme-color" content="#080604" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="application-name" content="Compas du Désir" />
+  <meta name="application-name" content="Compas du Captain" />
   <meta name="color-scheme" content="dark" />
-  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
 
-  <title>Le Compas de ce que Vous Désirez le Plus</title>
+  <title>Compas du Captain</title>
 
   <!-- Polices Pirates & Manuscrites Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -611,66 +612,6 @@
   <script>
     (function () {
       'use strict';
-
-      // ======================================================================
-      // 0. CONFIGURATION PWA INLINE (MANIFESTE + SERVICE WORKER EN BLOB)
-      // ======================================================================
-      function setupInlinePWA() {
-        try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <rect width="512" height="512" rx="112" fill="#080604"/>
-            <circle cx="256" cy="256" r="210" fill="#24190d" stroke="#d7b15c" stroke-width="24"/>
-            <polygon points="256,74 282,256 256,232" fill="#d93829"/>
-            <polygon points="256,74 230,256 256,232" fill="#fce7a8"/>
-            <polygon points="256,438 282,256 256,280" fill="#6e6554"/>
-            <polygon points="256,438 230,256 256,280" fill="#d8cfb8"/>
-            <circle cx="256" cy="256" r="24" fill="#c99a3a" stroke="#1c1004" stroke-width="6"/>
-          </svg>`;
-          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-
-          const manifest = {
-            name: 'Le Compas du Désir - 10 km',
-            short_name: 'Compas Pirate',
-            description: 'Boussole magique pointant vers les vrais bars et restaurants dans un rayon de 10 km.',
-            start_url: window.location.href,
-            display: 'standalone',
-            orientation: 'portrait',
-            background_color: '#080604',
-            theme_color: '#080604',
-            icons: [
-              {
-                src: iconUrl,
-                sizes: '512x512',
-                type: 'image/svg+xml',
-                purpose: 'any maskable'
-              }
-            ]
-          };
-
-          const manifestLink = document.getElementById('pwa-manifest');
-          if (manifestLink) {
-            manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-          }
-        } catch (e) {
-          console.warn('Manifeste PWA non appliqué:', e);
-        }
-
-        // Service Worker minimal inline pour satisfaire les critères d'installation Android Chrome
-        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-          try {
-            const swCode = `
-              self.addEventListener('install', (e) => self.skipWaiting());
-              self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-              self.addEventListener('fetch', (e) => {});
-            `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          } catch (e) {
-            // Ignorer si bloqué par politique CSP de l'hébergeur
-          }
-        }
-      }
 
       // ======================================================================
       // 1. ÉTAT GLOBAL DE L'APPLICATION (100 % DONNÉES RÉELLES)
@@ -1645,7 +1586,6 @@
       });
 
       window.addEventListener('load', () => {
-        setupInlinePWA();
         buildCompassTicks();
         initAndroidSensors();
         requestLocationAndSearch(false);
