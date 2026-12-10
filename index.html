@@ -10,6 +10,7 @@
   <meta name="application-name" content="Compas du Captain" />
   <meta name="color-scheme" content="dark" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" href="icon-192.png" />
 
   <title>Compas du Captain</title>
@@ -1343,7 +1344,7 @@
         state.deviceHeading = filteredDeg;
 
         elSlider.value = Math.round(filteredDeg);
-        elOrientationModeLabel.textContent = `📡 Magnétomètre S24 (${sourceName})`;
+        elOrientationModeLabel.textContent = `📡 Magnétomètre (${sourceName})`;
         elSensorBtnLabel.textContent = 'Boussole active';
         elBtnSensor.classList.add('active');
       }
@@ -1584,6 +1585,19 @@
         }
         deferredInstallPrompt = null;
       });
+
+      // iPhone : la boussole exige une autorisation après un premier toucher
+      if (typeof window.DeviceOrientationEvent?.requestPermission === 'function') {
+        elOrientationModeLabel.textContent = '👆 Touche l’écran pour la boussole';
+        document.addEventListener('click', () => {
+          DeviceOrientationEvent.requestPermission()
+            .then((answer) => {
+              if (answer === 'granted') attachWindowOrientationListeners();
+              else elOrientationModeLabel.textContent = 'Boussole refusée';
+            })
+            .catch(() => {});
+        }, { once: true, capture: true });
+      }
 
       window.addEventListener('load', () => {
         buildCompassTicks();
