@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- Optimisations Android Chrome / Samsung Internet & Écran AMOLED Galaxy S24 -->
+  <meta name="theme-color" content="#080604" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Compas du Désir" />
+  <meta name="color-scheme" content="dark" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <title>Le Compas de ce que Vous Désirez le Plus</title>
+
+  <!-- Polices Pirates & Manuscrites Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       STYLES OPTIMISÉS AMOLED GALAXY S24 : NOIR PROFOND, LAITON & PARCHEMIN
+       ========================================================================== */
+    :root {
+      --gold-light: #f3d285;
+      --gold-mid: #c59b38;
+      --gold-dark: #6b4e16;
+      --oled-bg: #080604;
+      --parchment-bg: #e7d3ad;
+      --ink-dark: #261708;
+      --crimson-pirate: #8b1e1e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--oled-bg);
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(62, 39, 15, 0.42) 0%, rgba(8, 6, 4, 0.98) 72%),
+        repeating-linear-gradient(45deg, rgba(255, 215, 140, 0.012) 0px, rgba(255, 215, 140, 0.012) 2px, transparent 2px, transparent 8px);
+      color: #f4e6c8;
+      font-family: 'IM Fell English', Georgia, serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
+    }
+
+    body {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    .font-pirate {
+      font-family: 'Pirata One', cursive;
+      letter-spacing: 0.04em;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-cinzel-dec {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    /* Texture parchemin vieilli */
+    .parchment-card {
+      background:
+        radial-gradient(ellipse at top left, rgba(255, 248, 230, 0.55), transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(139, 98, 44, 0.45), transparent 65%),
+        linear-gradient(165deg, #efe0c1 0%, #dfc493 52%, #cca96e 100%);
+      color: var(--ink-dark);
+      border: 2px solid #7d5b27;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.85),
+        inset 0 0 26px rgba(99, 64, 20, 0.45),
+        inset 0 1px 0 rgba(255, 250, 235, 0.7);
+      position: relative;
+    }
+
+    .parchment-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(74, 46, 14, 0.38);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Boutons & plaques en laiton gravé */
+    .brass-btn {
+      background: linear-gradient(180deg, #4b3516 0%, #2a1c0a 50%, #1c1206 100%);
+      border: 1.5px solid #b88d38;
+      color: #f4dca4;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 224, 150, 0.35),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.7);
+      transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brass-btn:active {
+      transform: scale(0.96);
+    }
+
+    .brass-btn.active {
+      background: linear-gradient(180deg, #b68934 0%, #865f1c 55%, #5b3e0e 100%);
+      border-color: #ffe39e;
+      color: #1c1004;
+      font-weight: 700;
+      box-shadow:
+        0 0 16px rgba(218, 165, 58, 0.45),
+        inset 0 1px 2px rgba(255, 248, 220, 0.8);
+    }
+
+    /* Boîtier de la boussole de Jack Sparrow (dimensionné pour le Galaxy S24) */
+    .compass-casing {
+      position: relative;
+      width: min(78vw, 315px);
+      height: min(78vw, 315px);
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 20deg,
+        #3a2810,
+        #8e6a29,
+        #d7b15c,
+        #684b19,
+        #2b1d0b,
+        #9d7630,
+        #e2be6b,
+        #533b13,
+        #3a2810
+      );
+      padding: 12px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.92),
+        0 0 32px rgba(197, 155, 56, 0.2),
+        inset 0 2px 5px rgba(255, 238, 185, 0.65),
+        inset 0 -4px 8px rgba(18, 10, 2, 0.9);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .compass-casing.on-target {
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.92),
+        0 0 42px rgba(255, 200, 65, 0.68),
+        inset 0 2px 6px rgba(255, 245, 200, 0.9);
+    }
+
+    .compass-ring-top {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 24px;
+      border: 5px solid #b58c38;
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.7), inset 0 2px 2px rgba(255, 230, 165, 0.5);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .compass-dial-well {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 50%, #24190d 0%, #140d06 72%, #080502 100%);
+      border: 3px solid #493314;
+      box-shadow:
+        inset 0 8px 22px rgba(0, 0, 0, 0.95),
+        inset 0 0 12px rgba(212, 168, 75, 0.25);
+      overflow: hidden;
+    }
+
+    .compass-glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255, 248, 225, 0.16) 0%, rgba(255, 248, 225, 0.04) 36%, transparent 62%),
+        radial-gradient(circle at 75% 80%, rgba(197, 155, 56, 0.08) 0%, transparent 50%);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    #rose-group,
+    #magic-needle-group {
+      will-change: transform;
+    }
+
+    @keyframes mysticPulse {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(235, 180, 62, 0.55)); }
+      50% { filter: drop-shadow(0 0 13px rgba(255, 205, 85, 0.95)); }
+    }
+
+    .mystic-glow {
+      animation: mysticPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes figureEight {
+      0%   { transform: translate(0px, 0px) rotate(0deg); }
+      25%  { transform: translate(26px, -12px) rotate(18deg); }
+      50%  { transform: translate(0px, 0px) rotate(0deg); }
+      75%  { transform: translate(-26px, 12px) rotate(-18deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    .animate-figure-eight {
+      animation: figureEight 2.6s ease-in-out infinite;
+    }
+
+    .pirate-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .pirate-scroll::-webkit-scrollbar-track {
+      background: rgba(88, 56, 18, 0.15);
+      border-radius: 9999px;
+    }
+    .pirate-scroll::-webkit-scrollbar-thumb {
+      background: rgba(114, 74, 24, 0.55);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between">
+
+  <!-- ========================================================================
+       EN-TÊTE : TITRE PIRATE & SÉLECTEUR DE DÉSIR (TAVERNES VS AUBERGES)
+       ======================================================================== -->
+  <header class="w-full max-w-md flex flex-col items-center text-center gap-1.5 z-10">
+    <div class="w-full flex items-center justify-center gap-3 px-1">
+      <button
+        id="btn-open-calibration" style="display:none"
+        type="button"
+        class="brass-btn rounded-full px-2.5 py-1 text-[11px] font-cinzel flex items-center gap-1 cursor-pointer"
+        title="Calibrer le capteur magnétique du Galaxy S24"
+      >
+        <span>♾️</span>
+        <span>Calibrer</span>
+      </button>
+
+      <div class="flex items-center justify-center gap-1.5">
+        <span class="text-amber-500/80 text-xs">✦</span>
+        <h1 class="font-pirate text-2xl sm:text-3xl text-amber-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] tracking-wide">
+          Le Compas du Désir
+        </h1>
+        <span class="text-amber-500/80 text-xs">✦</span>
+      </div>
+
+      <button
+        id="btn-install-pwa"
+        type="button"
+        class="brass-btn rounded-full px-2.5 py-1 text-[11px] font-cinzel flex items-center gap-1 cursor-pointer hidden"
+        title="Installer sur l'écran d'accueil"
+      >
+        <span>📲</span>
+        <span>Installer</span>
+      </button>
+      <div id="header-spacer"></div>
+    </div>
+
+    <p class="text-xs italic text-amber-100/75 -mt-0.5">
+      « Il pointe toujours vers ce que votre cœur convoite le plus… »
+    </p>
+
+    <!-- Barre d'état capteurs Android, GPS & WakeLock -->
+    <div style="display:none">
+      <button
+        id="btn-sensor-activate"
+        type="button"
+        class="brass-btn rounded-full px-3 py-1 text-[11px] font-cinzel flex items-center gap-1.5 cursor-pointer"
+      >
+        <span>🧭</span>
+        <span id="sensor-btn-label">Capteur S24…</span>
+      </button>
+
+      <button
+        id="btn-refresh-gps"
+        type="button"
+        class="brass-btn rounded-full px-3 py-1 text-[11px] font-cinzel flex items-center gap-1.5 cursor-pointer"
+        title="Actualiser votre position GPS et relancer la recherche sur 10 km"
+      >
+        <span>📍</span>
+        <span id="gps-status-pill">Attente GPS…</span>
+      </button>
+
+      <button
+        id="btn-wakelock"
+        type="button"
+        class="brass-btn rounded-full px-2.5 py-1 text-[11px] font-cinzel flex items-center gap-1 cursor-pointer"
+        title="Garder l'écran allumé en marchant"
+      >
+        <span>🔆</span>
+        <span id="wakelock-label">Écran actif</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CENTRE : CADRAN DE LA BOUSSOLE DE JACK SPARROW
+       ======================================================================== -->
+  <main class="w-full max-w-md flex flex-col items-center justify-center my-2 relative">
+    <!-- Indicateur fixe tout en haut (ligne de foi du Galaxy S24) -->
+    <div class="flex flex-col items-center mb-1 z-20">
+      <span id="alignment-badge" class="text-[10px] uppercase tracking-[0.18em] font-cinzel text-amber-300/85 transition-colors">
+        Cap du téléphone
+      </span>
+      <div class="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[10px] border-t-amber-400 drop-shadow"></div>
+    </div>
+
+    <!-- Boîtier circulaire en laiton -->
+    <div id="compass-casing" class="compass-casing flex items-center justify-center">
+      <div class="compass-ring-top"></div>
+
+      <div class="compass-dial-well" id="compass-dial">
+        <svg id="compass-svg" viewBox="0 0 320 320" class="w-full h-full block">
+          <defs>
+            <radialGradient id="dialBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2c1f10" />
+              <stop offset="68%" stop-color="#191108" />
+              <stop offset="92%" stop-color="#0f0904" />
+              <stop offset="100%" stop-color="#3b2810" />
+            </radialGradient>
+
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fce7a8" />
+              <stop offset="45%" stop-color="#c99a3a" />
+              <stop offset="100%" stop-color="#694812" />
+            </linearGradient>
+
+            <linearGradient id="crimsonNeedle" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d93829" />
+              <stop offset="50%" stop-color="#9e1912" />
+              <stop offset="100%" stop-color="#590a06" />
+            </linearGradient>
+
+            <filter id="needleShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.85" />
+            </filter>
+          </defs>
+
+          <circle cx="160" cy="160" r="156" fill="url(#dialBg)" />
+
+          <circle cx="160" cy="160" r="150" fill="none" stroke="#8a6526" stroke-width="1.5" stroke-opacity="0.7" />
+          <circle cx="160" cy="160" r="136" fill="none" stroke="#c79b3e" stroke-width="0.9" stroke-opacity="0.45" />
+          <circle cx="160" cy="160" r="96" fill="none" stroke="#8a6526" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.55" />
+          <circle cx="160" cy="160" r="54" fill="none" stroke="#c79b3e" stroke-width="0.8" stroke-opacity="0.35" />
+
+          <!-- GROUPE 1 : ROSE DES VENTS -->
+          <g id="rose-group" transform="rotate(0 160 160)">
+            <g id="degree-ticks"></g>
+
+            <g opacity="0.75">
+              <polygon points="160,160 171,149 224,96 160,145" fill="#8d6826" />
+              <polygon points="160,160 149,171 96,224 160,175" fill="#8d6826" />
+              <polygon points="160,160 171,171 224,224 175,160" fill="#b88c38" />
+              <polygon points="160,160 149,149 96,96 145,160" fill="#b88c38" />
+            </g>
+
+            <text x="160" y="33" text-anchor="middle" fill="#ff5947" font-family="Cinzel Decorative, serif" font-weight="900" font-size="20">N</text>
+            <text x="160" y="301" text-anchor="middle" fill="#e6c373" font-family="Cinzel, serif" font-weight="700" font-size="17">S</text>
+            <text x="294" y="166" text-anchor="middle" fill="#e6c373" font-family="Cinzel, serif" font-weight="700" font-size="17">E</text>
+            <text x="26" y="166" text-anchor="middle" fill="#e6c373" font-family="Cinzel, serif" font-weight="700" font-size="17">O</text>
+
+            <text x="242" y="82" text-anchor="middle" fill="#b89246" font-family="Cinzel, serif" font-size="10">NE</text>
+            <text x="242" y="246" text-anchor="middle" fill="#b89246" font-family="Cinzel, serif" font-size="10">SE</text>
+            <text x="78" y="246" text-anchor="middle" fill="#b89246" font-family="Cinzel, serif" font-size="10">SO</text>
+            <text x="78" y="82" text-anchor="middle" fill="#b89246" font-family="Cinzel, serif" font-size="10">NO</text>
+          </g>
+
+          <!-- AIGUILLE MAGIQUE PRINCIPALE DE JACK SPARROW (AIGUILLE UNIQUE) -->
+          <g id="magic-needle-group" transform="rotate(0 160 160)" filter="url(#needleShadow)" class="mystic-glow">
+            <polygon points="160,264 168,160 160,172" fill="#6e6554" />
+            <polygon points="160,264 152,160 160,172" fill="#d8cfb8" />
+            <circle cx="160" cy="242" r="5" fill="#1f1409" stroke="#c99b3c" stroke-width="1.5" />
+
+            <polygon points="160,34 171,160 160,148" fill="url(#crimsonNeedle)" />
+            <polygon points="160,34 149,160 160,148" fill="url(#goldGrad)" />
+
+            <line x1="160" y1="44" x2="160" y2="148" stroke="#fff2c6" stroke-width="1" stroke-opacity="0.7" />
+            <polygon points="160,68 165,82 160,78 155,82" fill="#ffe699" />
+          </g>
+
+          <!-- Pivot central -->
+          <circle cx="160" cy="160" r="16" fill="url(#goldGrad)" stroke="#2b1b08" stroke-width="2" />
+          <circle cx="160" cy="160" r="9" fill="#2b1b08" stroke="#f5d78c" stroke-width="1.2" />
+          <circle cx="160" cy="160" r="3.5" fill="#e8be63" />
+        </svg>
+
+        <div class="compass-glass"></div>
+      </div>
+    </div>
+
+    <!-- Sélecteur en laiton gravé : Tavernes/Bars vs Auberges/Restos -->
+    <div class="w-full grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-black/75 border border-amber-700/50 shadow-inner mt-3">
+      <button
+        id="btn-mode-bar"
+        type="button"
+        class="brass-btn active rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-sm sm:text-base font-cinzel cursor-pointer"
+        aria-pressed="true"
+      >
+        <span class="text-lg" aria-hidden="true">🍺</span>
+        <span>Tavernes / Bars</span>
+      </button>
+
+      <button
+        id="btn-mode-resto"
+        type="button"
+        class="brass-btn rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-sm sm:text-base font-cinzel cursor-pointer"
+        aria-pressed="false"
+      >
+        <span class="text-lg" aria-hidden="true">🍗</span>
+        <span>Auberges / Restos</span>
+      </button>
+    </div>
+
+    <button id="btn-schuss" type="button" aria-pressed="false" class="brass-btn w-full max-w-md shrink-0 mt-2 rounded-xl py-3 text-base font-cinzel cursor-pointer">
+    🍻 Le Schuss
+  </button>
+
+    <!-- Barre d'orientation capteur / simulation manuelle -->
+    <div id="manual-compass-box" class="w-full max-w-xs mt-2.5 px-3 py-1.5 rounded-xl bg-black/75 border border-amber-800/45 flex flex-col gap-1">
+      <div class="flex items-center justify-between text-[11px] font-cinzel text-amber-200/90">
+        <span id="orientation-mode-label">🧭 Curseur manuel (si capteur inactif)</span>
+        <span id="heading-readout" class="font-bold text-amber-300">0° N</span>
+      </div>
+      <input
+        id="manual-heading-slider"
+        type="range"
+        min="0"
+        max="359"
+        value="0"
+        aria-label="Faire pivoter l'orientation de la boussole"
+        class="w-full accent-amber-500 cursor-pointer h-2 bg-amber-950 rounded-lg"
+      />
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       BAS DE PAGE : PARCHEMIN DE DIAGNOSTIC & ÉTABLISSEMENTS RÉELS (10 KM)
+       ======================================================================== -->
+  <section class="w-full max-w-md parchment-card rounded-2xl p-3 sm:p-4 z-10">
+
+    <!-- Bandeau diagnostic GPS & OpenStreetMap en temps réel -->
+    <div id="diagnostic-banner" class="mb-2.5 px-2.5 py-2 rounded-xl bg-amber-950/15 border border-amber-900/35 text-xs flex flex-col gap-1">
+      <div class="flex items-center justify-between gap-2">
+        <span id="diag-gps-line" class="font-semibold text-stone-900">
+          📡 GPS : En attente de votre position…
+        </span>
+        <button
+          id="btn-retry-all"
+          type="button"
+          class="px-2 py-0.5 rounded-md bg-red-900 text-amber-100 font-cinzel font-bold text-[10px] uppercase tracking-wider cursor-pointer shrink-0 active:scale-95"
+        >
+          Relancer
+        </button>
+      </div>
+      <p id="diag-api-line" class="text-[11px] italic text-stone-800">
+        🗺️ OpenStreetMap : En attente des coordonnées GPS (rayon 10 km).
+      </p>
+    </div>
+
+    <!-- Cible active principale -->
+    <div class="flex items-start justify-between gap-2 border-b border-amber-950/25 pb-2">
+      <div class="min-w-0 flex-1">
+        <p id="target-subtitle" class="text-[11px] uppercase tracking-wider font-cinzel font-bold text-red-900">
+          La Taverne réelle la plus proche
+        </p>
+        <h2 id="target-name" class="font-pirate text-2xl sm:text-[26px] leading-tight text-stone-900 truncate">
+          En attente du GPS…
+        </h2>
+        <p id="target-meta" class="text-xs sm:text-sm text-stone-800/90 mt-0.5 truncate">
+          Autorisez la localisation sur votre Galaxy S24
+        </p>
+      </div>
+
+      <!-- Encadré Distance & Cap en direct -->
+      <div class="flex flex-col items-end shrink-0 bg-amber-950/10 border border-amber-900/30 rounded-xl px-2.5 py-1.5 text-right">
+        <span id="target-distance" class="font-cinzel-dec font-bold text-base sm:text-lg text-red-950">
+          --
+        </span>
+        <span id="target-bearing" class="text-xs font-cinzel font-semibold text-stone-800">
+          Cap --°
+        </span>
+      </div>
+    </div>
+
+    <!-- Liste des établissements réels trouvés dans un rayon de 10 km -->
+    <div class="mt-2">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[11px] font-cinzel font-bold uppercase tracking-wider text-stone-800">
+          Établissements (rayon 10 km)
+        </span>
+        <span id="places-count" class="text-[11px] italic text-stone-700">0 trouvé</span>
+      </div>
+
+      <ul id="places-list" class="space-y-1.5 max-h-36 overflow-y-auto pirate-scroll pr-1">
+        <!-- Éléments réels injectés dynamiquement -->
+      </ul>
+    </div>
+
+    <!-- Bouton d'action : Ouvrir l'itinéraire dans Google Maps -->
+    <div class="mt-2.5 pt-2 border-t border-amber-950/20 flex items-center gap-2">
+      <a
+        id="btn-navigate"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled="true"
+        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-b from-stone-700 to-stone-800 text-amber-100/60 border border-stone-500/40 shadow-md font-cinzel font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 pointer-events-none transition"
+      >
+        <span>🗺️</span>
+        <span id="btn-navigate-label">Itinéraire Google Maps (en attente)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MODALE DE CALIBRATION MAGNÉTOMÈTRE GALAXY S24 & OFFSET MANUEL
+       ======================================================================== -->
+  <div
+    id="calibration-modal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="calib-title"
+  >
+    <div class="parchment-card w-full max-w-sm rounded-2xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-amber-950/25 pb-2">
+        <h3 id="calib-title" class="font-pirate text-2xl text-stone-900">
+          Calibration du Compas S24
+        </h3>
+        <button
+          id="btn-close-calibration"
+          type="button"
+          class="w-8 h-8 rounded-full bg-amber-950/15 font-cinzel font-bold text-stone-900 flex items-center justify-center cursor-pointer"
+          aria-label="Fermer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-2 py-1">
+        <div class="w-16 h-16 rounded-2xl bg-amber-950/15 border border-amber-900/30 flex items-center justify-center">
+          <span class="text-3xl animate-figure-eight" aria-hidden="true">📱</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-900 leading-snug">
+          Pour calibrer le magnétomètre de votre <strong>Galaxy S24</strong>, faites décrire à votre téléphone un mouvement en <strong>forme de 8</strong> dans les airs pendant 5 secondes, loin d'une coque aimantée.
+        </p>
+      </div>
+
+      <div class="bg-amber-950/10 border border-amber-900/25 rounded-xl p-2.5 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs font-cinzel font-bold text-stone-900">
+          <span>Correction d'angle (Offset)</span>
+          <span id="offset-value-label" class="text-red-900">0°</span>
+        </div>
+        <input
+          id="magnetic-offset-slider"
+          type="range"
+          min="-45"
+          max="45"
+          value="0"
+          class="w-full accent-red-900 cursor-pointer h-2 bg-amber-900/30 rounded-lg"
+        />
+        <div class="flex justify-between text-[10px] text-stone-700 font-cinzel">
+          <span>-45° Ouest</span>
+          <button id="btn-reset-offset" type="button" class="underline font-bold text-red-900 cursor-pointer">
+            Réinitialiser (0°)
+          </button>
+          <span>+45° Est</span>
+        </div>
+      </div>
+
+      <button
+        id="btn-done-calibration"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-gradient-to-b from-red-900 to-red-950 text-amber-100 border border-amber-500/60 font-cinzel font-bold text-xs tracking-wide cursor-pointer"
+      >
+        Paré à appareiller !
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPT : DONNÉES RÉELLES 10 KM (ZERO FAUX NOMS), CAPTEURS S24 & PWA
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ======================================================================
+      // 0. CONFIGURATION PWA INLINE (MANIFESTE + SERVICE WORKER EN BLOB)
+      // ======================================================================
+      function setupInlinePWA() {
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#080604"/>
+            <circle cx="256" cy="256" r="210" fill="#24190d" stroke="#d7b15c" stroke-width="24"/>
+            <polygon points="256,74 282,256 256,232" fill="#d93829"/>
+            <polygon points="256,74 230,256 256,232" fill="#fce7a8"/>
+            <polygon points="256,438 282,256 256,280" fill="#6e6554"/>
+            <polygon points="256,438 230,256 256,280" fill="#d8cfb8"/>
+            <circle cx="256" cy="256" r="24" fill="#c99a3a" stroke="#1c1004" stroke-width="6"/>
+          </svg>`;
+          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+          const manifest = {
+            name: 'Le Compas du Désir - 10 km',
+            short_name: 'Compas Pirate',
+            description: 'Boussole magique pointant vers les vrais bars et restaurants dans un rayon de 10 km.',
+            start_url: window.location.href,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#080604',
+            theme_color: '#080604',
+            icons: [
+              {
+                src: iconUrl,
+                sizes: '512x512',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+              }
+            ]
+          };
+
+          const manifestLink = document.getElementById('pwa-manifest');
+          if (manifestLink) {
+            manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+          }
+        } catch (e) {
+          console.warn('Manifeste PWA non appliqué:', e);
+        }
+
+        // Service Worker minimal inline pour satisfaire les critères d'installation Android Chrome
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          try {
+            const swCode = `
+              self.addEventListener('install', (e) => self.skipWaiting());
+              self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+              self.addEventListener('fetch', (e) => {});
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (e) {
+            // Ignorer si bloqué par politique CSP de l'hébergeur
+          }
+        }
+      }
+
+      // ======================================================================
+      // 1. ÉTAT GLOBAL DE L'APPLICATION (100 % DONNÉES RÉELLES)
+      // ======================================================================
+      const SEARCH_RADIUS_METERS = 10000; // 10 km
+
+      const state = {
+        mode: 'bar', // 'bar' | 'restaurant'
+        userLat: null,
+        userLon: null,
+        gpsAccuracy: null,
+        isSearching: false,
+        places: [],
+        selectedPlaceIndex: 0,
+
+        // Cap brut et cap lissé (vecteur circulaire cos/sin)
+        rawHeading: 0,
+        smoothedCos: 1,
+        smoothedSin: 0,
+        deviceHeading: 0,
+        magneticOffset: Number(localStorage.getItem('pirate_compass_offset') || 0),
+        sensorSource: 'none',
+
+        // Physique d'inertie 120 Hz
+        roseCurrentAngle: 0,
+        // Physique d'inertie 120 Hz (aiguille magique unique + rose des vents)
+        roseCurrentAngle: 0,
+        roseVelocity: 0,
+        magicCurrentAngle: 0,
+        magicVelocity: 0,
+        lastFrameTime: performance.now(),
+
+        wasOnTarget: false,
+        wakeLockSentinel: null,
+
+        // Cache des résultats réels par catégorie pour cette position GPS
+        cache: {
+          bar: null,
+          restaurant: null
+        }
+      };
+
+      // ======================================================================
+      // 2. RÉFÉRENCES DOM
+      // ======================================================================
+      const elBtnBar = document.getElementById('btn-mode-bar');
+      const elBtnResto = document.getElementById('btn-mode-resto');
+      const elBtnSensor = document.getElementById('btn-sensor-activate');
+      const elSensorBtnLabel = document.getElementById('sensor-btn-label');
+      const elBtnRefreshGps = document.getElementById('btn-refresh-gps');
+      const elGpsStatusPill = document.getElementById('gps-status-pill');
+      const elBtnWakeLock = document.getElementById('btn-wakelock');
+      const elWakeLockLabel = document.getElementById('wakelock-label');
+
+      const elBtnInstallPwa = document.getElementById('btn-install-pwa');
+      const elHeaderSpacer = document.getElementById('header-spacer');
+
+      const elDiagGpsLine = document.getElementById('diag-gps-line');
+      const elDiagApiLine = document.getElementById('diag-api-line');
+      const elBtnRetryAll = document.getElementById('btn-retry-all');
+
+      const elCompassCasing = document.getElementById('compass-casing');
+      const elAlignmentBadge = document.getElementById('alignment-badge');
+      const elRoseGroup = document.getElementById('rose-group');
+      const elMagicNeedleGroup = document.getElementById('magic-needle-group');
+      const elDegreeTicks = document.getElementById('degree-ticks');
+
+      const elSlider = document.getElementById('manual-heading-slider');
+      const elHeadingReadout = document.getElementById('heading-readout');
+      const elOrientationModeLabel = document.getElementById('orientation-mode-label');
+
+      const elTargetSubtitle = document.getElementById('target-subtitle');
+      const elTargetName = document.getElementById('target-name');
+      const elTargetMeta = document.getElementById('target-meta');
+      const elTargetDistance = document.getElementById('target-distance');
+      const elTargetBearing = document.getElementById('target-bearing');
+      const elPlacesCount = document.getElementById('places-count');
+      const elPlacesList = document.getElementById('places-list');
+      const elBtnNavigate = document.getElementById('btn-navigate');
+      const elBtnNavigateLabel = document.getElementById('btn-navigate-label');
+
+      // Modale Calibration
+      const elBtnOpenCalib = document.getElementById('btn-open-calibration');
+      const elCalibModal = document.getElementById('calibration-modal');
+      const elBtnCloseCalib = document.getElementById('btn-close-calibration');
+      const elBtnDoneCalib = document.getElementById('btn-done-calibration');
+      const elOffsetSlider = document.getElementById('magnetic-offset-slider');
+      const elOffsetLabel = document.getElementById('offset-value-label');
+      const elBtnResetOffset = document.getElementById('btn-reset-offset');
+
+      // ======================================================================
+      // 3. VIBRATIONS HAPTIQUES ANDROID & WAKELOCK GALAXY S24
+      // ======================================================================
+      function triggerHaptic(pattern) {
+        if ('vibrate' in navigator) {
+          try {
+            navigator.vibrate(pattern);
+          } catch (e) {}
+        }
+      }
+
+      async function requestScreenWakeLock() {
+        if (!('wakeLock' in navigator)) {
+          elWakeLockLabel.textContent = 'Veille std';
+          return;
+        }
+        try {
+          state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+          elBtnWakeLock.classList.add('active');
+          elWakeLockLabel.textContent = 'Écran allumé';
+
+          state.wakeLockSentinel.addEventListener('release', () => {
+            state.wakeLockSentinel = null;
+            elBtnWakeLock.classList.remove('active');
+            elWakeLockLabel.textContent = 'Garder allumé';
+          });
+        } catch (err) {
+          elBtnWakeLock.classList.remove('active');
+          elWakeLockLabel.textContent = 'Garder allumé';
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !state.wakeLockSentinel) {
+          requestScreenWakeLock();
+        }
+      });
+
+      // ======================================================================
+      // 4. GÉNÉRATION DES GRADUATIONS DU CADRAN SVG
+      // ======================================================================
+      function buildCompassTicks() {
+        const fragment = document.createDocumentFragment();
+        for (let deg = 0; deg < 360; deg += 5) {
+          const isMajor = deg % 30 === 0;
+          const isMedium = deg % 15 === 0 && !isMajor;
+          const rOuter = 149;
+          const rInner = isMajor ? 137 : isMedium ? 141 : 144;
+
+          const rad = (deg * Math.PI) / 180;
+          const x1 = 160 + rInner * Math.sin(rad);
+          const y1 = 160 - rInner * Math.cos(rad);
+          const x2 = 160 + rOuter * Math.sin(rad);
+          const y2 = 160 - rOuter * Math.cos(rad);
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', x1.toFixed(2));
+          line.setAttribute('y1', y1.toFixed(2));
+          line.setAttribute('x2', x2.toFixed(2));
+          line.setAttribute('y2', y2.toFixed(2));
+          line.setAttribute('stroke', isMajor ? '#f3d285' : '#9c7834');
+          line.setAttribute('stroke-width', isMajor ? '1.8' : '0.9');
+          line.setAttribute('stroke-opacity', isMajor ? '0.9' : '0.55');
+          fragment.appendChild(line);
+        }
+        elDegreeTicks.appendChild(fragment);
+      }
+
+      // ======================================================================
+      // 5. OUTILS GÉODÉSIQUES (DISTANCE HAVERSINE & CAP EXACT)
+      // ======================================================================
+      function toRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function toDeg(rad) {
+        return (rad * 180) / Math.PI;
+      }
+
+      function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      function calculateBearing(lat1, lon1, lat2, lon2) {
+        const phi1 = toRad(lat1);
+        const phi2 = toRad(lat2);
+        const dLambda = toRad(lon2 - lon1);
+
+        const y = Math.sin(dLambda) * Math.cos(phi2);
+        const x =
+          Math.cos(phi1) * Math.sin(phi2) -
+          Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+
+        const theta = Math.atan2(y, x);
+        return (toDeg(theta) + 360) % 360;
+      }
+
+      function formatDistance(meters) {
+        if (meters < 1000) {
+          return `${Math.round(meters)} m`;
+        }
+        return `${(meters / 1000).toFixed(1).replace('.', ',')} km`;
+      }
+
+      function cardinalFromDegrees(deg) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+        const idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
+        return dirs[idx];
+      }
+
+      // ======================================================================
+      // 6. GÉOLOCALISATION RÉELLE & RECHERCHE OVERPASS SUR 10 KM (ZÉRO FAUX NOM)
+      // ======================================================================
+      function setNavigateButtonEnabled(enabled, place = null) {
+        if (enabled && place) {
+          elBtnNavigate.setAttribute(
+            'href',
+            `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`
+          );
+          elBtnNavigate.removeAttribute('aria-disabled');
+          elBtnNavigate.className =
+            'w-full py-2.5 px-4 rounded-xl bg-gradient-to-b from-red-900 to-red-950 text-amber-100 border border-amber-500/60 shadow-md font-cinzel font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition';
+          elBtnNavigateLabel.textContent = 'Itinéraire Google Maps';
+        } else {
+          elBtnNavigate.setAttribute('href', '#');
+          elBtnNavigate.setAttribute('aria-disabled', 'true');
+          elBtnNavigate.className =
+            'w-full py-2.5 px-4 rounded-xl bg-gradient-to-b from-stone-700 to-stone-800 text-amber-100/60 border border-stone-500/40 shadow-md font-cinzel font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 pointer-events-none transition';
+          elBtnNavigateLabel.textContent = 'Itinéraire Google Maps (aucune cible)';
+        }
+      }
+
+      function requestLocationAndSearch(forceRefresh = false) {
+        elGpsStatusPill.textContent = 'Acquisition GPS…';
+        elDiagGpsLine.textContent = '📡 GPS : Acquisition des coordonnées en cours…';
+        elDiagGpsLine.className = 'font-semibold text-stone-900';
+
+        if (!('geolocation' in navigator)) {
+          handleGpsError('Votre navigateur ne supporte pas la géolocalisation GPS.');
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            state.userLat = pos.coords.latitude;
+            state.userLon = pos.coords.longitude;
+            state.gpsAccuracy = Math.round(pos.coords.accuracy || 0);
+
+            const latStr = state.userLat.toFixed(4);
+            const lonStr = state.userLon.toFixed(4);
+            const accStr = state.gpsAccuracy > 0 ? ` (±${state.gpsAccuracy} m)` : '';
+
+            elGpsStatusPill.textContent = `GPS ${accStr.trim() || 'OK'}`;
+            elDiagGpsLine.textContent = `📍 GPS actif : ${latStr}°, ${lonStr}°${accStr}`;
+            elDiagGpsLine.className = 'font-semibold text-emerald-950';
+
+            if (forceRefresh) {
+              state.cache.bar = null;
+              state.cache.restaurant = null;
+            }
+
+            fetchRealNearbyPlaces();
+            startGpsWatch();
+          },
+          (err) => {
+            let msg = 'Erreur GPS inconnue.';
+            if (err) {
+              if (err.code === 1) {
+                msg = 'Permission GPS refusée. Activez « Position » pour Chrome dans les paramètres Android.';
+              } else if (err.code === 2) {
+                msg = 'Signal GPS indisponible. Vérifiez que la Localisation est activée sur votre Galaxy S24.';
+              } else if (err.code === 3) {
+                msg = 'Délai GPS dépassé (timeout). Appuyez sur « Relancer » à ciel ouvert.';
+              } else if (err.message) {
+                msg = `Erreur GPS : ${err.message}`;
+              }
+            }
+            handleGpsError(msg);
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 10000
+          }
+        );
+      }
+
+      function handleGpsError(errorMessage) {
+        state.userLat = null;
+        state.userLon = null;
+        state.places = [];
+        state.selectedPlaceIndex = 0;
+
+        elGpsStatusPill.textContent = 'GPS bloqué';
+        elDiagGpsLine.textContent = `⚠️ ${errorMessage}`;
+        elDiagGpsLine.className = 'font-bold text-red-900';
+
+        elDiagApiLine.textContent = '🗺️ OpenStreetMap : Impossible de chercher sans coordonnées GPS valides.';
+        elDiagApiLine.className = 'text-[11px] italic text-red-900/90';
+
+        elTargetSubtitle.textContent = 'Position GPS requise';
+        elTargetName.textContent = 'Localisation indisponible';
+        elTargetMeta.textContent = 'Autorisez la position puis appuyez sur « Relancer »';
+        elTargetDistance.textContent = '--';
+        elTargetBearing.textContent = 'Cap --°';
+        elPlacesCount.textContent = '0 trouvé';
+        elPlacesList.innerHTML = '';
+        setNavigateButtonEnabled(false);
+      }
+
+      async function fetchRealNearbyPlaces() {
+        if (typeof state.userLat !== 'number' || typeof state.userLon !== 'number') {
+          requestLocationAndSearch(false);
+          return;
+        }
+
+        if (state.schuss) {
+          renderPlacesUI();
+          return;
+        }
+
+        const mode = state.mode;
+        const categoryLabel = mode === 'bar' ? 'tavernes / bars' : 'auberges / restaurants';
+
+        // Utiliser le cache si déjà chargé pour cette catégorie
+        if (Array.isArray(state.cache[mode])) {
+          state.places = state.cache[mode];
+          state.selectedPlaceIndex = 0;
+          renderPlacesUI();
+          return;
+        }
+
+        state.isSearching = true;
+        elDiagApiLine.textContent = '';
+        elDiagApiLine.className = 'text-[11px] font-semibold text-amber-950';
+
+        elTargetSubtitle.textContent = '';
+        elTargetName.textContent = 'Sondage des cartes…';
+        elTargetMeta.textContent = '';
+        elTargetDistance.textContent = '…';
+        elTargetBearing.textContent = 'Cap …';
+        elPlacesList.innerHTML = '';
+        setNavigateButtonEnabled(false);
+
+        try {
+          const result = await queryOverpassParallel(state.userLat, state.userLon, SEARCH_RADIUS_METERS, mode);
+          state.isSearching = false;
+          state.cache[mode] = result.places;
+          state.places = result.places;
+          state.selectedPlaceIndex = 0;
+
+          if (result.places.length > 0) {
+            elDiagApiLine.textContent = `✅ OpenStreetMap (${result.serverName}) : ${result.places.length} ${categoryLabel} trouvé${result.places.length > 1 ? 's' : ''} dans un rayon de 10 km.`;
+            elDiagApiLine.className = 'text-[11px] font-semibold text-emerald-950';
+          } else {
+            elDiagApiLine.textContent = `ℹ️ OpenStreetMap (${result.serverName}) : Aucun établissement répertorié dans un rayon de 10 km autour de ce point.`;
+            elDiagApiLine.className = 'text-[11px] font-semibold text-amber-950';
+          }
+
+          renderPlacesUI();
+        } catch (err) {
+          state.isSearching = false;
+          state.places = [];
+          state.selectedPlaceIndex = 0;
+          if (state.schuss) return renderPlacesUI();
+
+          const reason = err && err.message ? err.message : 'Tous les serveurs OpenStreetMap sont injoignables.';
+          elDiagApiLine.textContent = `❌ Échec réseau / Overpass : ${reason}`;
+          elDiagApiLine.className = 'text-[11px] font-bold text-red-900';
+
+          elTargetSubtitle.textContent = 'Erreur de carte maritime';
+          elTargetName.textContent = 'Serveurs indisponibles';
+          elTargetMeta.textContent = 'Vérifiez votre connexion 4G/5G/Wi-Fi puis appuyez sur « Relancer »';
+          elTargetDistance.textContent = '--';
+          elTargetBearing.textContent = 'Cap --°';
+          elPlacesCount.textContent = '0 trouvé';
+          elPlacesList.innerHTML = '';
+          setNavigateButtonEnabled(false);
+        }
+      }
+
+      // Interrogation en parallèle (course Promise.any) des 3 miroirs OpenStreetMap sur 10 km
+      async function queryOverpassParallel(lat, lon, radius, mode) {
+        const amenityFilter =
+          mode === 'bar'
+            ? '["amenity"~"^(bar|pub|biergarten|nightclub)$"]'
+            : '["amenity"~"^(restaurant|fast_food|cafe|bistro)$"]';
+
+        const query = `
+          [out:json][timeout:18];
+          (
+            node${amenityFilter}(around:${radius},${lat},${lon});
+            way${amenityFilter}(around:${radius},${lat},${lon});
+            relation${amenityFilter}(around:${radius},${lat},${lon});
+          );
+          out center;
+        `;
+
+        const mirrors = [
+          { name: 'overpass-api.de', url: 'https://overpass-api.de/api/interpreter' },
+          { name: 'kumi.systems', url: 'https://overpass.kumi.systems/api/interpreter' },
+          { name: 'maps.mail.ru', url: 'https://maps.mail.ru/osm/tools/overpass/api/interpreter' }
+        ];
+
+        const controllers = mirrors.map(() => new AbortController());
+        const timeoutId = setTimeout(() => {
+          controllers.forEach((c) => c.abort());
+        }, 16000);
+
+        const requests = mirrors.map(async (mirror, idx) => {
+          const response = await fetch(mirror.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+            body: 'data=' + encodeURIComponent(query),
+            signal: controllers[idx].signal
+          });
+
+          if (!response.ok) {
+            throw new Error(`${mirror.name} HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.elements)) {
+            throw new Error(`${mirror.name} format invalide`);
+          }
+
+          // Annuler les autres requêtes encore en vol dès qu'un serveur répond
+          controllers.forEach((c, otherIdx) => {
+            if (otherIdx !== idx) c.abort();
+          });
+
+          return {
+            serverName: mirror.name,
+            places: parseOverpassElements(data.elements, lat, lon, radius, mode)
+          };
+        });
+
+        try {
+          // Utiliser Promise.any si disponible, sinon fallback manuel équivalent
+          if (typeof Promise.any === 'function') {
+            return await Promise.any(requests);
+          } else {
+            return await firstFulfilled(requests);
+          }
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      function firstFulfilled(promises) {
+        return new Promise((resolve, reject) => {
+          let rejectedCount = 0;
+          const errors = [];
+          promises.forEach((p, i) => {
+            Promise.resolve(p).then(resolve, (err) => {
+              errors[i] = err;
+              rejectedCount++;
+              if (rejectedCount === promises.length) {
+                reject(new Error('Les 3 serveurs OpenStreetMap ont échoué ou expiré.'));
+              }
+            });
+          });
+        });
+      }
+
+      function parseOverpassElements(elements, userLat, userLon, maxRadius, mode) {
+        const seenKeys = new Set();
+        const parsed = [];
+
+        for (const el of elements) {
+          const pLat = el.lat ?? el.center?.lat;
+          const pLon = el.lon ?? el.center?.lon;
+          if (typeof pLat !== 'number' || typeof pLon !== 'number') continue;
+
+          const distance = calculateDistanceMeters(userLat, userLon, pLat, pLon);
+          if (distance > maxRadius) continue;
+
+          const tags = el.tags || {};
+          const rawName = tags.name || tags['name:fr'] || tags.brand || tags.operator;
+          const fallbackTitle =
+            mode === 'bar'
+              ? `${translateAmenity(tags.amenity, mode)} (sans nom OSM)`
+              : `${translateAmenity(tags.amenity, mode)} (sans nom OSM)`;
+          const name = rawName ? rawName.trim() : fallbackTitle;
+
+          // Déduplication par nom + coordonnées proches (~25m)
+          const dedupKey = `${name.toLowerCase()}_${pLat.toFixed(4)}_${pLon.toFixed(4)}`;
+          if (seenKeys.has(dedupKey)) continue;
+          seenKeys.add(dedupKey);
+
+          const bearing = calculateBearing(userLat, userLon, pLat, pLon);
+
+          parsed.push({
+            id: el.id,
+            name,
+            typeLabel: translateAmenity(tags.amenity, mode),
+            cuisine: tags.cuisine ? tags.cuisine.replace(/;/g, ', ') : '',
+            address: formatOsmAddress(tags),
+            lat: pLat,
+            lon: pLon,
+            distance,
+            bearing
+          });
+        }
+
+        // Tri strict du plus proche au plus éloigné
+        parsed.sort((a, b) => a.distance - b.distance);
+        return parsed;
+      }
+
+      function translateAmenity(amenity, mode) {
+        const map = {
+          bar: 'Bar / Taverne',
+          pub: 'Pub',
+          biergarten: 'Bar en plein air',
+          nightclub: 'Club / Bar de nuit',
+          restaurant: 'Restaurant',
+          bistro: 'Bistrot',
+          cafe: 'Café / Comptoir',
+          fast_food: 'Restauration rapide'
+        };
+        return map[amenity] || (mode === 'bar' ? 'Bar' : 'Restaurant');
+      }
+
+      function formatOsmAddress(tags) {
+        const parts = [];
+        if (tags['addr:housenumber']) parts.push(tags['addr:housenumber']);
+        if (tags['addr:street']) parts.push(tags['addr:street']);
+        if (tags['addr:city']) parts.push(tags['addr:city']);
+        return parts.join(' ');
+      }
+
+      // ======================================================================
+      // 7. RENDU DU PARCHEMIN & LISTE DES ÉTABLISSEMENTS RÉELS
+      // ======================================================================
+      const elBtnSchuss = document.getElementById('btn-schuss');
+      const SCHUSS = {
+        id: 'schuss',
+        name: 'Le Schuss & l’Étage',
+        typeLabel: 'Bar / Restaurant',
+        cuisine: '',
+        address: '1 Av. Léon et Joanny Tardy, Voiron',
+        lat: 45.3649905,
+        lon: 5.5940839
+      };
+
+      function setSchuss(on) {
+        state.schuss = on;
+        elBtnSchuss.classList.toggle('active', on);
+        elBtnSchuss.setAttribute('aria-pressed', String(on));
+      }
+
+      elBtnSchuss.addEventListener('click', () => {
+        setSchuss(true);
+        triggerHaptic(22);
+        if (typeof state.userLat === 'number') renderPlacesUI();
+        else requestLocationAndSearch(false);
+      });
+
+      function updateNearest() {
+        const all = state.cache[state.mode];
+        if (state.schuss || !Array.isArray(all) || typeof state.userLat !== 'number') return;
+        all.forEach((p) => {
+          p.distance = calculateDistanceMeters(state.userLat, state.userLon, p.lat, p.lon);
+          p.bearing = calculateBearing(state.userLat, state.userLon, p.lat, p.lon);
+        });
+        all.sort((a, b) => a.distance - b.distance);
+        const list = all.slice(0, 15);
+        if (!all.includes(state.locked)) state.locked = null;
+        if (state.locked && !list.includes(state.locked)) list[list.length - 1] = state.locked;
+        state.places = list;
+        state.selectedPlaceIndex = state.locked ? list.indexOf(state.locked) : 0;
+      }
+
+      let watchId = null;
+      let lastPoint = null;
+
+      function startGpsWatch() {
+        if (watchId !== null) return;
+        watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const { latitude, longitude, accuracy } = pos.coords;
+            state.userLat = latitude;
+            state.userLon = longitude;
+            state.gpsAccuracy = Math.round(accuracy || 0);
+            elGpsStatusPill.textContent = `GPS (±${state.gpsAccuracy} m)`;
+            elDiagGpsLine.textContent = `📍 GPS en continu : ${latitude.toFixed(4)}°, ${longitude.toFixed(4)}° (±${state.gpsAccuracy} m)`;
+            elDiagGpsLine.className = 'font-semibold text-emerald-950';
+
+            // Rafraîchir la liste tous les 5 m environ
+            if (lastPoint && calculateDistanceMeters(lastPoint[0], lastPoint[1], latitude, longitude) < 5) return;
+            if (!state.schuss && !Array.isArray(state.cache[state.mode])) return;
+            lastPoint = [latitude, longitude];
+            const scroll = elPlacesList.scrollTop;
+            renderPlacesUI();
+            elPlacesList.scrollTop = scroll;
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 2000 }
+        );
+      }
+
+      function renderPlacesUI() {
+        updateNearest();
+        if (state.schuss && typeof state.userLat === 'number') {
+          state.places = [{
+            ...SCHUSS,
+            distance: calculateDistanceMeters(state.userLat, state.userLon, SCHUSS.lat, SCHUSS.lon),
+            bearing: calculateBearing(state.userLat, state.userLon, SCHUSS.lat, SCHUSS.lon)
+          }];
+          state.selectedPlaceIndex = 0;
+        }
+        const places = state.places;
+        const isBar = state.mode === 'bar';
+
+        elPlacesCount.textContent = `${places.length} trouvé${places.length > 1 ? 's' : ''}`;
+
+        if (!places.length) {
+          elTargetSubtitle.textContent = isBar ? 'Aucune taverne à 10 km' : 'Aucune auberge à 10 km';
+          elTargetName.textContent = 'Aucun résultat sur 10 km';
+          elTargetMeta.textContent = isBar
+            ? 'Essayez l’onglet « Auberges / Restos » ou déplacez-vous.'
+            : 'Essayez l’onglet « Tavernes / Bars » ou déplacez-vous.';
+          elTargetDistance.textContent = '--';
+          elTargetBearing.textContent = 'Cap --°';
+          elPlacesList.innerHTML = '';
+          setNavigateButtonEnabled(false);
+          return;
+        }
+
+        const activePlace = places[state.selectedPlaceIndex] || places[0];
+
+        elTargetSubtitle.textContent =
+          state.selectedPlaceIndex === 0
+            ? isBar
+              ? '⚓ La Taverne la plus proche'
+              : '⚓ L’Auberge la plus proche'
+            : isBar
+              ? '🎯 Taverne verrouillée au compas'
+              : '🎯 Auberge verrouillée au compas';
+
+        elTargetName.textContent = activePlace.name;
+        if (state.schuss) elTargetSubtitle.textContent = '🎯 Cap sur Le Schuss';
+
+        const metaParts = [activePlace.typeLabel];
+        if (activePlace.cuisine) metaParts.push(activePlace.cuisine);
+        if (activePlace.address) metaParts.push(activePlace.address);
+        elTargetMeta.textContent = metaParts.join(' • ');
+
+        elTargetDistance.textContent = formatDistance(activePlace.distance);
+        const roundedBearing = Math.round(activePlace.bearing);
+        elTargetBearing.textContent = `Cap ${roundedBearing}° ${cardinalFromDegrees(roundedBearing)}`;
+
+        setNavigateButtonEnabled(true, activePlace);
+
+        elPlacesList.innerHTML = '';
+        places.forEach((place, index) => {
+          const isSelected = index === state.selectedPlaceIndex;
+          const li = document.createElement('li');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left px-2.5 py-1.5 rounded-xl border transition flex items-center justify-between gap-2 cursor-pointer ${
+            isSelected
+              ? 'bg-amber-950/20 border-red-900/60 font-bold shadow-sm'
+              : 'bg-white/25 hover:bg-white/45 border-amber-900/20'
+          }`;
+
+          const left = document.createElement('div');
+          left.className = 'min-w-0 flex items-center gap-2';
+
+          const badge = document.createElement('span');
+          badge.className = `w-5 h-5 rounded-full text-[11px] font-cinzel flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-red-900 text-amber-100' : 'bg-amber-950/20 text-stone-900'
+          }`;
+          badge.textContent = isSelected ? '✦' : String(index + 1);
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'min-w-0';
+
+          const title = document.createElement('p');
+          title.className = 'text-xs sm:text-sm text-stone-950 truncate';
+          title.textContent = place.name;
+
+          const subParts = [place.typeLabel, `Cap ${Math.round(place.bearing)}° ${cardinalFromDegrees(place.bearing)}`];
+          if (place.address) subParts.push(place.address);
+
+          const sub = document.createElement('p');
+          sub.className = 'text-[11px] text-stone-700 truncate';
+          sub.textContent = subParts.join(' • ');
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(sub);
+          left.appendChild(badge);
+          left.appendChild(textWrap);
+
+          const right = document.createElement('span');
+          right.className = 'text-xs font-cinzel font-bold text-red-950 shrink-0';
+          right.textContent = formatDistance(place.distance);
+
+          btn.appendChild(left);
+          btn.appendChild(right);
+
+          btn.addEventListener('click', () => {
+            state.selectedPlaceIndex = index;
+            state.locked = index === 0 ? null : place;
+            state.magicVelocity += (Math.random() > 0.5 ? 1 : -1) * 16;
+            triggerHaptic(18);
+            renderPlacesUI();
+          });
+
+          li.appendChild(btn);
+          elPlacesList.appendChild(li);
+        });
+      }
+
+      // ======================================================================
+      // 8. CAPTEURS MAGNÉTIQUES GALAXY S24 & LISSAGE CIRCULAIRE COS/SIN
+      // ======================================================================
+      function updateSmoothedHeading(rawDeg, sourceName) {
+        const normalized = ((rawDeg + state.magneticOffset) % 360 + 360) % 360;
+        state.rawHeading = normalized;
+        state.sensorSource = sourceName;
+
+        const rad = toRad(normalized);
+        const alpha = 0.22;
+        state.smoothedCos = state.smoothedCos * (1 - alpha) + Math.cos(rad) * alpha;
+        state.smoothedSin = state.smoothedSin * (1 - alpha) + Math.sin(rad) * alpha;
+
+        const filteredDeg = (toDeg(Math.atan2(state.smoothedSin, state.smoothedCos)) + 360) % 360;
+        state.deviceHeading = filteredDeg;
+
+        elSlider.value = Math.round(filteredDeg);
+        elOrientationModeLabel.textContent = `📡 Magnétomètre S24 (${sourceName})`;
+        elSensorBtnLabel.textContent = 'Boussole active';
+        elBtnSensor.classList.add('active');
+      }
+
+      function getScreenOrientationAngle() {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+          return window.screen.orientation.angle;
+        }
+        return typeof window.orientation === 'number' ? window.orientation : 0;
+      }
+
+      function tryStartAbsoluteOrientationSensor() {
+        if (!('AbsoluteOrientationSensor' in window)) return false;
+        try {
+          const sensor = new AbsoluteOrientationSensor({ frequency: 60, referenceFrame: 'device' });
+          sensor.addEventListener('reading', () => {
+            const [x, y, z, w] = sensor.quaternion;
+            const sinyCosp = 2 * (w * z + x * y);
+            const cosyCosp = 1 - 2 * (y * y + z * z);
+            const yawDeg = toDeg(Math.atan2(sinyCosp, cosyCosp));
+            const screenAngle = getScreenOrientationAngle();
+            const heading = (360 - yawDeg + screenAngle) % 360;
+            updateSmoothedHeading(heading, 'Sensor API 60Hz');
+          });
+          sensor.addEventListener('error', () => {
+            attachWindowOrientationListeners();
+          });
+          sensor.start();
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function handleDeviceOrientationAbsolute(event) {
+        if (typeof event.alpha !== 'number' || event.alpha === null) return;
+        const screenAngle = getScreenOrientationAngle();
+        const heading = (360 - event.alpha + screenAngle) % 360;
+        updateSmoothedHeading(heading, 'Nord Absolu');
+      }
+
+      function handleDeviceOrientationFallback(event) {
+        if (state.sensorSource === 'Sensor API 60Hz' || state.sensorSource === 'Nord Absolu') return;
+
+        if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
+          updateSmoothedHeading(event.webkitCompassHeading, 'Boussole');
+        } else if (typeof event.alpha === 'number' && event.alpha !== null && event.absolute === true) {
+          const screenAngle = getScreenOrientationAngle();
+          const heading = (360 - event.alpha + screenAngle) % 360;
+          updateSmoothedHeading(heading, 'Orientation Abs');
+        }
+      }
+
+      function attachWindowOrientationListeners() {
+        if ('ondeviceorientationabsolute' in window) {
+          window.addEventListener('deviceorientationabsolute', handleDeviceOrientationAbsolute, true);
+        }
+        window.addEventListener('deviceorientation', handleDeviceOrientationFallback, true);
+      }
+
+      function initAndroidSensors() {
+        const startedGeneric = tryStartAbsoluteOrientationSensor();
+        if (!startedGeneric) {
+          attachWindowOrientationListeners();
+        }
+      }
+
+      // ======================================================================
+      // 9. BOUCLE D'ANIMATION 120 HZ AVEC INERTIE & VERROUILLAGE HAPTIQUE
+      // ======================================================================
+      function shortestAngleDelta(current, target) {
+        return ((target - current + 540) % 360) - 180;
+      }
+
+      function stepSpring(current, velocity, target, stiffness, damping, dtScale) {
+        const delta = shortestAngleDelta(current, target);
+        const force = delta * stiffness * dtScale;
+        velocity = (velocity + force) * Math.pow(damping, dtScale);
+        current = (current + velocity * dtScale + 360) % 360;
+        return { current, velocity };
+      }
+
+      function animateCompass(now) {
+        const rawDt = Math.min((now - state.lastFrameTime) / 16.6667, 2.5);
+        state.lastFrameTime = now;
+        const dtScale = rawDt > 0 ? rawDt : 1;
+
+        const heading = state.deviceHeading;
+        elHeadingReadout.textContent = `${Math.round(heading)}° ${cardinalFromDegrees(heading)}`;
+
+        // 1. Rose des vents fixe (N toujours en haut)
+
+        // 2. Aiguille magique principale vers l'établissement réel sélectionné
+        const activePlace = state.places[state.selectedPlaceIndex];
+        const targetBearing = activePlace ? activePlace.bearing : 0;
+
+        const mysticSway = Math.sin(now * 0.0024) * 1.3;
+        const rawRelativeAngle = (targetBearing - heading + 360) % 360;
+        const targetMagicAngle = (rawRelativeAngle + mysticSway + 360) % 360;
+
+        const magicRes = stepSpring(state.magicCurrentAngle, state.magicVelocity, targetMagicAngle, 0.11, 0.80, dtScale);
+        state.magicCurrentAngle = magicRes.current;
+        state.magicVelocity = magicRes.velocity;
+        elMagicNeedleGroup.setAttribute('transform', `rotate(${state.magicCurrentAngle.toFixed(2)} 160 160)`);
+
+        // Détection d'alignement avec la cible (+/- 6° autour du cap du téléphone)
+        if (activePlace) {
+          const angularError = Math.abs(shortestAngleDelta(0, rawRelativeAngle));
+          const isOnTarget = angularError <= 6;
+
+          if (isOnTarget && !state.wasOnTarget) {
+            elCompassCasing.classList.add('on-target');
+            elAlignmentBadge.textContent = '✦ CAP VERROUILLÉ ✦';
+            elAlignmentBadge.classList.replace('text-amber-300/85', 'text-amber-200');
+            triggerHaptic([20, 35, 25]);
+          } else if (!isOnTarget && state.wasOnTarget) {
+            elCompassCasing.classList.remove('on-target');
+            elAlignmentBadge.textContent = 'Cap du téléphone';
+            elAlignmentBadge.classList.replace('text-amber-200', 'text-amber-300/85');
+          }
+          state.wasOnTarget = isOnTarget;
+        } else if (state.wasOnTarget) {
+          elCompassCasing.classList.remove('on-target');
+          elAlignmentBadge.textContent = 'Cap du téléphone';
+          state.wasOnTarget = false;
+        }
+
+        requestAnimationFrame(animateCompass);
+      }
+
+      // ======================================================================
+      // 10. ÉVÉNEMENTS UTILISATEUR, CALIBRATION & INSTALLATION PWA
+      // ======================================================================
+      function switchMode(newMode) {
+        if (state.mode === newMode && !state.schuss) return;
+        setSchuss(false);
+        state.locked = null;
+        state.mode = newMode;
+
+        const isBar = newMode === 'bar';
+        elBtnBar.classList.toggle('active', isBar);
+        elBtnBar.setAttribute('aria-pressed', String(isBar));
+
+        elBtnResto.classList.toggle('active', !isBar);
+        elBtnResto.setAttribute('aria-pressed', String(!isBar));
+
+        state.magicVelocity += (isBar ? -1 : 1) * 24;
+        triggerHaptic(22);
+
+        fetchRealNearbyPlaces();
+      }
+
+      elBtnBar.addEventListener('click', () => switchMode('bar'));
+      elBtnResto.addEventListener('click', () => switchMode('restaurant'));
+
+      elBtnSensor.addEventListener('click', () => {
+        triggerHaptic(15);
+        initAndroidSensors();
+        requestScreenWakeLock();
+      });
+
+      elBtnRefreshGps.addEventListener('click', () => {
+        triggerHaptic(15);
+        requestLocationAndSearch(true);
+      });
+
+      elBtnRetryAll.addEventListener('click', () => {
+        triggerHaptic(18);
+        requestLocationAndSearch(true);
+      });
+
+      elBtnWakeLock.addEventListener('click', () => {
+        triggerHaptic(15);
+        requestScreenWakeLock();
+      });
+
+      elSlider.addEventListener('input', (e) => {
+        state.sensorSource = 'manual';
+        const val = Number(e.target.value) || 0;
+        state.deviceHeading = val;
+        const rad = toRad(val);
+        state.smoothedCos = Math.cos(rad);
+        state.smoothedSin = Math.sin(rad);
+        elOrientationModeLabel.textContent = '🧭 Simulation manuelle';
+      });
+
+      function openCalibrationModal() {
+        triggerHaptic(15);
+        elOffsetSlider.value = state.magneticOffset;
+        elOffsetLabel.textContent = `${state.magneticOffset > 0 ? '+' : ''}${state.magneticOffset}°`;
+        elCalibModal.classList.remove('hidden');
+        elCalibModal.classList.add('flex');
+      }
+
+      function closeCalibrationModal() {
+        triggerHaptic(12);
+        elCalibModal.classList.add('hidden');
+        elCalibModal.classList.remove('flex');
+      }
+
+      elBtnOpenCalib.addEventListener('click', openCalibrationModal);
+      elBtnCloseCalib.addEventListener('click', closeCalibrationModal);
+      elBtnDoneCalib.addEventListener('click', closeCalibrationModal);
+      elCalibModal.addEventListener('click', (e) => {
+        if (e.target === elCalibModal) closeCalibrationModal();
+      });
+
+      elOffsetSlider.addEventListener('input', (e) => {
+        state.magneticOffset = Number(e.target.value) || 0;
+        localStorage.setItem('pirate_compass_offset', String(state.magneticOffset));
+        elOffsetLabel.textContent = `${state.magneticOffset > 0 ? '+' : ''}${state.magneticOffset}°`;
+      });
+
+      elBtnResetOffset.addEventListener('click', () => {
+        triggerHaptic(15);
+        state.magneticOffset = 0;
+        elOffsetSlider.value = 0;
+        elOffsetLabel.textContent = '0°';
+        localStorage.setItem('pirate_compass_offset', '0');
+      });
+
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        elBtnInstallPwa.classList.remove('hidden');
+        elHeaderSpacer.classList.add('hidden');
+      });
+
+      elBtnInstallPwa.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        triggerHaptic(20);
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          elBtnInstallPwa.classList.add('hidden');
+          elHeaderSpacer.classList.remove('hidden');
+        }
+        deferredInstallPrompt = null;
+      });
+
+      window.addEventListener('load', () => {
+        setupInlinePWA();
+        buildCompassTicks();
+        initAndroidSensors();
+        requestLocationAndSearch(false);
+        requestScreenWakeLock();
+        requestAnimationFrame(animateCompass);
+      });
+    })();
+  </script>
+</body>
+</html>
